@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="用中文发现 GitHub 上的开源项目，快速查看功能要点、效果示意和 Star 数。">
+  <meta name="referrer" content="no-referrer">
+  <title>星览 · 用中文看懂 GitHub</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/icons.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="assets/guides.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="previews.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a class="logo" href="./index.html"><img src="assets/logo.svg" width="41" height="39" alt="">星览</a>
+    <nav>
+      <button id="discover" aria-current="page"><i data-icon="Compass"></i>发现项目</button>
+      <button id="favorites"><i data-icon="Bookmark"></i>我的收藏<span id="savedCount" hidden></span></button>
+    </nav>
+    <div class="tools"><button id="guide" title="使用指南" aria-label="使用指南"><i data-icon="BookOpen"></i><span>使用指南</span></button>
+    <button id="theme" aria-label="切换深色模式"></button></div>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <h1>用中文，看懂 <span>GitHub</span></h1>
+        <p>看项目亮点、预览效果、查 Star 数，轻松发现好用的开源项目。</p>
+        <form id="search" role="search">
+          <i data-icon="Search"></i>
+          <input id="query" maxlength="240" autocomplete="off" aria-label="搜索项目或输入仓库链接" placeholder="搜索项目、中文关键词，或粘贴 GitHub 仓库链接">
+          <button type="button" id="clear" hidden aria-label="清空搜索"><i data-icon="X"></i></button>
+          <button class="primary" type="submit">搜索<i data-icon="ArrowRight"></i></button>
+        </form>
+        <div class="try">试试搜<button>AI 助手</button><button>流程图</button><button>截图工具</button><button>算法</button></div>
+      </div>
+      <img class="heroCat" src="assets/cat.svg" alt="">
+    </section>
+    <section aria-labelledby="title" class="projects">
+      <div class="bar">
+        <h2><i data-icon="Sparkles"></i><span id="title">精选项目</span></h2>
+        <button id="hot" class="outline">发现更多项目<i data-icon="ArrowRight"></i></button>
+        <div id="filters" aria-label="项目分类"></div>
+        <label class="sort"><i data-icon="ArrowUpDown"></i><span id="orderLabel">推荐排序</span><i data-icon="ChevronDown"></i>
+          <select id="order" aria-label="排序方式">
+            <option value="default">推荐排序</option><option value="stars">Star 最多</option><option value="updated">最近更新</option>
+          </select>
+        </label>
+      </div>
+      <div id="notice" role="status"></div>
+      <div id="grid"></div>
+      <div id="more"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>星览 · StarView</span><span id="source"></span></footer>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>请开启浏览器的 JavaScript 来查看项目。</noscript>
+</body>
+</html>
